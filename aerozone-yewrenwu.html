@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AeroZone — YEW REN WU's Global Aviation Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #04060d;
+  --surface: #080c14;
+  --card: #0c1220;
+  --border: #162030;
+  --border2: #1e3048;
+  --accent: #00e5ff;
+  --accent2: #ff4d00;
+  --accent3: #39ff14;
+  --gold: #ffd700;
+  --text: #dde8f0;
+  --muted: #5a7a8a;
+  --glow-c: 0 0 24px rgba(0,229,255,0.25);
+  --glow-o: 0 0 24px rgba(255,77,0,0.25);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* Animated starfield bg */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(0,229,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 40%, rgba(0,229,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 10%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 60%, rgba(0,229,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 85%, rgba(0,229,255,0.2) 0%, transparent 100%),
+    linear-gradient(180deg, rgba(0,229,255,0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ──────────────────────────────────────────
+   HEADER
+────────────────────────────────────────── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background: rgba(4,6,13,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo-wrap { display: flex; flex-direction: column; }
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, var(--accent) 0%, #0099bb 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.logo-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+nav { display: flex; gap: 0; }
+.nav-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.nav-link:hover, .nav-link.active { color: var(--accent); background: rgba(0,229,255,0.07); }
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  padding: 0.5rem 1.1rem;
+  border-radius: 50px;
+}
+.user-avatar {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, var(--accent), #0066aa);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.9rem;
+  color: var(--bg);
+}
+.user-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+/* ──────────────────────────────────────────
+   HERO / WELCOME BANNER
+────────────────────────────────────────── */
+.welcome-banner {
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+  padding: 5rem 3rem 4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.welcome-banner::after {
+  content: 'YEW REN WU';
+  position: absolute;
+  right: -2rem; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12rem;
+  letter-spacing: 10px;
+  color: rgba(0,229,255,0.03);
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.welcome-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.welcome-label::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 1px;
+  background: var(--accent);
+}
+
+.welcome-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  letter-spacing: 4px;
+  line-height: 0.9;
+  margin-bottom: 1rem;
+}
+.welcome-title .name-highlight {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--accent2) 60%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.welcome-desc {
+  color: var(--muted);
+  font-size: 1rem;
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.h-stat { text-align: left; }
+.h-stat-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  line-height: 1;
+}
+.h-stat-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+}
+
+/* ──────────────────────────────────────────
+   SECTION TITLES
+────────────────────────────────────────── */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.section-title .icon { font-size: 1.5rem; }
+
+.live-pill {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: rgba(57,255,20,0.1);
+  border: 1px solid rgba(57,255,20,0.3);
+  padding: 0.3rem 0.85rem;
+  border-radius: 50px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.live-dot {
+  width: 6px; height: 6px;
+  background: var(--accent3);
+  border-radius: 50%;
+  animation: livepulse 1.5s ease infinite;
+}
+@keyframes livepulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(57,255,20,0.7); }
+  50% { opacity: 0.6; box-shadow: 0 0 0 5px rgba(57,255,20,0); }
+}
+
+main { position: relative; z-index: 10; }
+section { padding: 3rem; border-bottom: 1px solid var(--border); }
+
+/* ──────────────────────────────────────────
+   WORLD MAP + LIVE FLIGHTS
+────────────────────────────────────────── */
+.map-container {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.map-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.3);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.map-info {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--muted);
+  display: flex; gap: 2rem; flex-wrap: wrap;
+}
+.map-info span { color: var(--accent); }
+
+svg#worldMap {
+  width: 100%;
+  height: 480px;
+  display: block;
+  background: radial-gradient(ellipse at center, #0a1628 0%, #04060d 100%);
+}
+
+/* Ocean */
+#ocean { fill: #060e1a; }
+/* Land */
+.country-path {
+  fill: #0e1f35;
+  stroke: #1a3555;
+  stroke-width: 0.4;
+  transition: fill 0.2s;
+}
+.country-path:hover { fill: #162d4a; cursor: pointer; }
+.country-path.highlighted { fill: #0e3555; stroke: var(--accent); stroke-width: 0.8; }
+
+/* Flight paths */
+.flight-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.8;
+  opacity: 0.3;
+  stroke-dasharray: 4 3;
+  animation: dashmove 20s linear infinite;
+}
+.flight-path.orange { stroke: var(--accent2); }
+.flight-path.green { stroke: var(--accent3); }
+
+@keyframes dashmove { to { stroke-dashoffset: -200; } }
+
+/* Plane dots on map */
+.plane-dot {
+  animation: planefloat 3s ease-in-out infinite;
+}
+@keyframes planefloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.map-legend {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+/* ──────────────────────────────────────────
+   FLIGHT STATUS TABLE
+────────────────────────────────────────── */
+.flight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.flight-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+  animation: slideIn 0.5s ease both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.flight-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+}
+.flight-card.on-time::before { background: var(--accent3); }
+.flight-card.delayed::before { background: var(--accent2); }
+.flight-card.boarding::before { background: var(--accent); }
+.flight-card.landed::before { background: var(--muted); }
+.flight-card.cancelled::before { background: #ff2244; }
+
+.flight-card:hover {
+  border-color: rgba(0,229,255,0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+}
+
+.fc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.fc-flight-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+.fc-airline { font-size: 0.8rem; color: var(--muted); }
+
+.status-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 50px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.status-badge.on-time { background: rgba(57,255,20,0.12); color: var(--accent3); border: 1px solid rgba(57,255,20,0.3); }
+.status-badge.delayed { background: rgba(255,77,0,0.12); color: var(--accent2); border: 1px solid rgba(255,77,0,0.3); }
+.status-badge.boarding { background: rgba(0,229,255,0.12); color: var(--accent); border: 1px solid rgba(0,229,255,0.3); }
+.status-badge.landed { background: rgba(90,122,138,0.12); color: var(--muted); border: 1px solid var(--border2); }
+.status-badge.cancelled { background: rgba(255,34,68,0.12); color: #ff2244; border: 1px solid rgba(255,34,68,0.3); }
+
+.fc-route {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.fc-airport {
+  text-align: center;
+  flex: 1;
+}
+
+.fc-iata {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  line-height: 1;
+}
+.fc-city { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+
+.fc-arrow {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 2px;
+  background: var(--border2);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), rgba(0,229,255,0.3));
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.plane-icon { font-size: 1rem; }
+
+.fc-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.fc-detail label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+.fc-detail value {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Altitude bar mini */
+.alt-bar {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+/* ──────────────────────────────────────────
+   FILTER CONTROLS
+────────────────────────────────────────── */
+.controls-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.search-wrap { position: relative; flex: 1; min-width: 200px; }
+.search-wrap svg {
+  position: absolute; left: 0.9rem; top: 50%;
+  transform: translateY(-50%); color: var(--muted); pointer-events: none;
+}
+
+input[type="text"], select {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  padding: 0.7rem 1rem 0.7rem 2.6rem;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.88rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+select { padding-left: 1rem; }
+input:focus, select:focus { border-color: var(--accent); box-shadow: var(--glow-c); }
+select option { background: var(--card); }
+
+.chip {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  padding: 0.5rem 1.1rem;
+  border-radius: 50px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  font-family: 'Syne', sans-serif;
+}
+.chip:hover, .chip.active {
+  border-color: var(--accent); color: var(--accent);
+  background: rgba(0,229,255,0.08);
+}
+
+/* ──────────────────────────────────────────
+   AIRLINE ZONE CARDS
+────────────────────────────────────────── */
+.zones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+.zone-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.zone-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0; transition: opacity 0.2s;
+}
+.zone-card:hover { transform: translateY(-3px); border-color: rgba(0,229,255,0.35); box-shadow: 0 8px 28px rgba(0,0,0,0.3), var(--glow-c); }
+.zone-card:hover::before { opacity: 1; }
+
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+.country-flag { font-size: 2rem; line-height: 1; }
+.zone-badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
+  padding: 0.22rem 0.55rem; border-radius: 4px;
+  font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+}
+.zone-badge.domestic { background: rgba(0,229,255,0.12); color: var(--accent); border: 1px solid rgba(0,229,255,0.25); }
+.zone-badge.international { background: rgba(255,77,0,0.12); color: var(--accent2); border: 1px solid rgba(255,77,0,0.25); }
+.zone-badge.regional { background: rgba(57,255,20,0.1); color: var(--accent3); border: 1px solid rgba(57,255,20,0.25); }
+.zone-badge.cargo { background: rgba(180,140,255,0.12); color: #b48cff; border: 1px solid rgba(180,140,255,0.25); }
+
+.country-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; margin-bottom: 0.2rem; }
+.airline-name { color: var(--muted); font-size: 0.83rem; margin-bottom: 1rem; }
+
+.zone-info { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 1rem; }
+.info-item label { display: block; font-size: 0.62rem; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.12rem; font-family: 'JetBrains Mono', monospace; }
+.info-item value { font-size: 0.88rem; font-weight: 600; }
+
+.zones-list { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.zone-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  padding: 0.18rem 0.5rem; border-radius: 4px; color: var(--muted);
+  transition: all 0.15s;
+}
+.zone-tag:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.07); }
+
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 1rem; border-top: 1px solid var(--border); margin-top: 1rem;
+}
+.iata-code { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: rgba(0,229,255,0.25); letter-spacing: 4px; line-height: 1; }
+.view-btn {
+  background: transparent; border: 1px solid var(--border2); color: var(--muted);
+  padding: 0.4rem 0.9rem; border-radius: 6px; font-size: 0.78rem; cursor: pointer;
+  transition: all 0.2s; font-family: 'Syne', sans-serif;
+}
+.view-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.07); }
+
+/* ──────────────────────────────────────────
+   MODAL
+────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.82);
+  backdrop-filter: blur(8px);
+  z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  max-width: 680px; width: 100%;
+  max-height: 88vh; overflow-y: auto;
+  transform: translateY(24px);
+  transition: transform 0.25s;
+  position: relative;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+
+.modal-header {
+  padding: 1.75rem 2rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: flex-start;
+  position: sticky; top: 0; background: var(--surface); z-index: 1;
+}
+.modal-close {
+  background: var(--card); border: 1px solid var(--border2); color: var(--muted);
+  width: 34px; height: 34px; border-radius: 8px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; font-size: 1.1rem;
+}
+.modal-close:hover { border-color: var(--accent2); color: var(--accent2); }
+.modal-body { padding: 1.5rem 2rem 2rem; }
+.modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 2px; }
+.modal-airline { color: var(--muted); font-size: 0.88rem; margin-top: 0.2rem; }
+
+.zone-section { margin-bottom: 1.5rem; }
+.zone-section h3 {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 0.7rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.pulse-dot {
+  display: inline-block; width: 5px; height: 5px; background: var(--accent);
+  border-radius: 50%; animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+}
+
+.zone-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+.zone-table th {
+  text-align: left; font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted); padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--border);
+}
+.zone-table td { padding: 0.55rem 0.7rem; border-bottom: 1px solid rgba(22,32,48,0.6); }
+.zone-table tr:last-child td { border-bottom: none; }
+.zone-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.no-results { text-align: center; padding: 4rem 2rem; color: var(--muted); grid-column: 1/-1; }
+.no-results .icon { font-size: 3rem; margin-bottom: 1rem; }
+.no-results h3 { font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--text); }
+
+/* ──────────────────────────────────────────
+   SCROLLBAR & UTILS
+────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.7s ease both; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+
+.results-info {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 1.25rem;
+}
+.results-info span { color: var(--accent); }
+
+/* Ticker strip */
+.ticker-wrap {
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 0.55rem 0;
+  overflow: hidden;
+  position: relative;
+}
+.ticker-wrap::before, .ticker-wrap::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2;
+  pointer-events: none;
+}
+.ticker-wrap::before { left: 0; background: linear-gradient(90deg, var(--card), transparent); }
+.ticker-wrap::after { right: 0; background: linear-gradient(-90deg, var(--card), transparent); }
+
+.ticker-inner {
+  display: flex; gap: 3rem;
+  animation: ticker 35s linear infinite;
+  width: max-content;
+  white-space: nowrap;
+}
+.ticker-inner:hover { animation-play-state: paused; }
+
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.ticker-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.ticker-item .t-flight { color: var(--accent); font-weight: 700; }
+.ticker-item .t-status-on { color: var(--accent3); }
+.ticker-item .t-status-del { color: var(--accent2); }
+.ticker-item .t-status-board { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <div class="logo">AeroZone</div>
+    <div class="logo-sub">Global Aviation Intelligence</div>
+  </div>
+  <nav>
+    <a class="nav-link active" href="#live">Live Flights</a>
+    <a class="nav-link" href="#zones">Airline Zones</a>
+  </nav>
+  <div class="user-badge">
+    <div class="user-avatar">YR</div>
+    <div class="user-name">YEW REN WU</div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- WELCOME BANNER -->
+<div class="welcome-banner fade-up">
+  <div class="welcome-label">Welcome back, aviator</div>
+  <h1 class="welcome-title">
+    <span class="name-highlight">YEW REN WU'S</span><br>
+    Aviation Dashboard
+  </h1>
+  <p class="welcome-desc">Track live flights across the globe, explore airline zone maps, and discover every commercial aviation route — all in one command center.</p>
+  <div class="hero-stats">
+    <div class="h-stat"><div class="h-stat-val" id="hs-airlines">20</div><div class="h-stat-lbl">Airlines</div></div>
+    <div class="h-stat"><div class="h-stat-val" id="hs-countries">19</div><div class="h-stat-lbl">Countries</div></div>
+    <div class="h-stat"><div class="h-stat-val" id="hs-zones">240+</div><div class="h-stat-lbl">Zones</div></div>
+    <div class="h-stat"><div class="h-stat-val" id="hs-live">0</div><div class="h-stat-lbl">Live Flights</div></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════
+  SECTION 1: LIVE FLIGHT STATUS + WORLD MAP
+════════════════════════════════════════ -->
+<section id="live" class="fade-up delay-1">
+  <div class="section-header">
+    <div class="section-title"><span class="icon">🗺️</span> Live World Flight Map</div>
+    <div class="live-pill"><div class="live-dot"></div>Updating live</div>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-container">
+    <div class="map-topbar">
+      <div class="map-info">
+        <div>Flights tracked: <span id="map-total">0</span></div>
+        <div>In air: <span id="map-inair">0</span></div>
+        <div>Boarding: <span id="map-board">0</span></div>
+        <div>Delayed: <span id="map-del">0</span></div>
+      </div>
+      <div style="display:flex;gap:0.5rem;">
+        <button class="view-btn" onclick="refreshFlights()" style="font-size:0.75rem;">↻ Refresh</button>
+        <div class="live-pill"><div class="live-dot"></div>YEW REN WU</div>
+      </div>
+    </div>
+
+    <!-- WORLD MAP SVG -->
+    <svg id="worldMap" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+      <rect id="ocean" width="1000" height="500"/>
+
+      <!-- Grid lines -->
+      <g opacity="0.12" stroke="#00e5ff" stroke-width="0.3">
+        <line x1="0" y1="250" x2="1000" y2="250"/>
+        <line x1="500" y1="0" x2="500" y2="500"/>
+        <line x1="0" y1="125" x2="1000" y2="125"/>
+        <line x1="0" y1="375" x2="1000" y2="375"/>
+        <line x1="250" y1="0" x2="250" y2="500"/>
+        <line x1="750" y1="0" x2="750" y2="500"/>
+      </g>
+
+      <!-- Continent shapes (simplified) -->
+      <!-- North America -->
+      <path class="country-path" d="M80,60 L180,50 L220,70 L240,120 L220,180 L200,220 L180,260 L160,280 L140,300 L120,280 L100,240 L80,200 L60,160 L50,120 L60,80 Z" />
+      <!-- Central America -->
+      <path class="country-path" d="M160,280 L200,270 L210,290 L190,310 L170,320 L155,305 Z"/>
+      <!-- South America -->
+      <path class="country-path" d="M170,320 L230,300 L270,320 L290,370 L280,420 L250,455 L220,460 L190,440 L175,400 L165,360 Z"/>
+      <!-- Europe -->
+      <path class="country-path" d="M440,60 L520,50 L550,80 L540,120 L500,140 L460,130 L430,100 L430,70 Z"/>
+      <!-- Scandinavia bump -->
+      <path class="country-path" d="M460,50 L480,30 L500,35 L510,55 L480,60 Z"/>
+      <!-- UK -->
+      <path class="country-path" d="M428,65 L442,58 L445,80 L430,78 Z"/>
+      <!-- Africa -->
+      <path class="country-path" d="M440,150 L520,140 L560,160 L570,220 L560,290 L530,350 L500,390 L470,380 L450,330 L430,270 L420,200 L430,170 Z"/>
+      <!-- Middle East bump -->
+      <path class="country-path" d="M540,140 L580,130 L600,160 L580,180 L555,170 Z"/>
+      <!-- Russia / Central Asia -->
+      <path class="country-path" d="M520,40 L680,30 L730,50 L740,90 L700,110 L640,120 L580,110 L540,90 L520,65 Z"/>
+      <!-- India -->
+      <path class="country-path" d="M600,150 L640,140 L660,170 L650,220 L620,240 L600,220 L585,180 Z"/>
+      <!-- Southeast Asia -->
+      <path class="country-path" d="M680,170 L730,155 L760,180 L750,220 L720,230 L690,210 Z"/>
+      <!-- China / East Asia -->
+      <path class="country-path" d="M650,80 L750,75 L790,100 L800,140 L770,165 L720,160 L680,145 L655,115 Z"/>
+      <!-- Japan -->
+      <path class="country-path" d="M800,95 L820,88 L830,105 L815,115 L800,108 Z"/>
+      <!-- Korea -->
+      <path class="country-path" d="M785,110 L800,105 L805,120 L790,125 Z"/>
+      <!-- Australia -->
+      <path class="country-path" d="M720,310 L820,300 L860,330 L855,390 L820,420 L760,415 L720,390 L700,350 Z"/>
+      <!-- New Zealand -->
+      <path class="country-path" d="M870,370 L890,360 L900,385 L880,400 L865,390 Z"/>
+
+      <!-- Flight path arcs -->
+      <g id="flightPaths"></g>
+
+      <!-- Plane markers -->
+      <g id="planeMarkers"></g>
+
+      <!-- City dots -->
+      <g id="cityDots"></g>
+    </svg>
+
+    <div class="map-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent3)"></div>On Time</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Boarding</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>Delayed</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--muted)"></div>Landed</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#ff2244"></div>Cancelled</div>
+      <div class="legend-item" style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);">✈ Flight paths are simulated representations</div>
+    </div>
+  </div>
+
+  <!-- FLIGHT STATUS CARDS -->
+  <div class="section-header" style="margin-top:2rem;">
+    <div class="section-title" style="font-size:1.5rem;"><span class="icon">✈️</span> Live Flight Status</div>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+      <div class="search-wrap" style="min-width:200px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="flightSearch" placeholder="Search flight, route...">
+      </div>
+      <div class="chip active" data-fstatus="all">All</div>
+      <div class="chip" data-fstatus="on-time">On Time</div>
+      <div class="chip" data-fstatus="boarding">Boarding</div>
+      <div class="chip" data-fstatus="delayed">Delayed</div>
+      <div class="chip" data-fstatus="landed">Landed</div>
+    </div>
+  </div>
+
+  <div class="flight-grid" id="flightGrid"></div>
+</section>
+
+<!-- ═══════════════════════════════════════
+  SECTION 2: AIRLINE ZONES
+════════════════════════════════════════ -->
+<section id="zones" class="fade-up delay-2">
+  <div class="section-header">
+    <div class="section-title"><span class="icon">🌐</span> Airline Zones Explorer</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted);">
+      Curated by <span style="color:var(--gold);">YEW REN WU</span>
+    </div>
+  </div>
+
+  <div class="controls-row">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search airline, country, IATA code...">
+    </div>
+    <select id="regionFilter">
+      <option value="">All Regions</option>
+      <option value="Asia">Asia</option>
+      <option value="Europe">Europe</option>
+      <option value="North America">North America</option>
+      <option value="South America">South America</option>
+      <option value="Middle East">Middle East</option>
+      <option value="Africa">Africa</option>
+      <option value="Oceania">Oceania</option>
+    </select>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+      <div class="chip active" data-type="all">All Types</div>
+      <div class="chip" data-type="domestic">Domestic</div>
+      <div class="chip" data-type="international">International</div>
+      <div class="chip" data-type="regional">Regional</div>
+      <div class="chip" data-type="cargo">Cargo</div>
+    </div>
+  </div>
+
+  <div class="results-info">Showing <span id="results-count">0</span> airlines</div>
+  <div class="zones-grid" id="zonesGrid"></div>
+</section>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.3rem;">
+          <span id="modal-flag" style="font-size:2rem"></span>
+          <div>
+            <div class="modal-title" id="modal-title"></div>
+            <div class="modal-airline" id="modal-airline"></div>
+          </div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════
+//  AIRLINES DATA
+// ════════════════════════════════
+const airlinesData = [
+  { country:"United States", flag:"🇺🇸", region:"North America", airline:"American Airlines", iata:"AA", icao:"AAL", type:"international", hubs:["DFW","CLT","PHX","MIA","LAX","ORD","PHL","JFK"], zones:{ domestic:["Zone 1 – Northeast (BOS, JFK, LGA, PHL, BWI, DCA)","Zone 2 – Southeast (ATL, MCO, MIA, TPA, FLL)","Zone 3 – Midwest (ORD, MDW, DTW, MSP, STL)","Zone 4 – Southwest (DFW, HOU, SAT, AUS, PHX)","Zone 5 – West (LAX, SFO, SEA, LAS, DEN)","Zone 6 – Hawaii & Pacific"], international:["Zone A – Canada & Mexico","Zone B – Caribbean","Zone C – Central America","Zone D – South America","Zone E – Europe (Transatlantic)","Zone F – Pacific Rim"], cargo:["Premium Freight","Standard Cargo","Perishables Express"] }, founded:1926, fleet:880, destinations:350 },
+  { country:"United States", flag:"🇺🇸", region:"North America", airline:"Delta Air Lines", iata:"DL", icao:"DAL", type:"international", hubs:["ATL","LAX","JFK","SEA","MSP","BOS","DTW","SLC"], zones:{ domestic:["Zone 1 – Northeast Corridor","Zone 2 – Southeast Hub","Zone 3 – Midwest","Zone 4 – South Central","Zone 5 – Mountain West","Zone 6 – Pacific Coast","Zone 7 – Alaska"], international:["Zone A – Canada","Zone B – Mexico & Caribbean","Zone C – Central & South America","Zone D – Trans-Atlantic (Europe)","Zone E – Trans-Atlantic (UK & Ireland)","Zone F – Africa & Middle East","Zone G – Asia Pacific","Zone H – Japan & Korea"], cargo:["Delta Cargo Standard","Delta Cargo Fresh","Delta Cargo Critical"] }, founded:1924, fleet:950, destinations:325 },
+  { country:"United Kingdom", flag:"🇬🇧", region:"Europe", airline:"British Airways", iata:"BA", icao:"BAW", type:"international", hubs:["LHR","LGW","LCY"], zones:{ domestic:["Zone UK1 – Scotland","Zone UK2 – Northern England","Zone UK3 – Wales & Southwest"], international:["Zone 1 – Short Haul Europe","Zone 2 – North Africa & Middle East","Zone 3 – Sub-Saharan Africa","Zone 4 – North America","Zone 5 – Caribbean & South America","Zone 6 – South Asia","Zone 7 – Southeast Asia","Zone 8 – Far East & Australia"], cargo:["Worldcargo Standard","Prioritycargo Express","Coolcargo Perishables"] }, founded:1974, fleet:280, destinations:200 },
+  { country:"Germany", flag:"🇩🇪", region:"Europe", airline:"Lufthansa", iata:"LH", icao:"DLH", type:"international", hubs:["FRA","MUC","ZRH","VIE"], zones:{ domestic:["Zone D1 – Northern Germany","Zone D2 – Southern Germany"], international:["Zone 1 – Intra-Europe","Zone 2 – Mediterranean & North Africa","Zone 3 – Middle East","Zone 4 – Sub-Saharan Africa","Zone 5 – North America (East)","Zone 6 – North America (West)","Zone 7 – Central & South America","Zone 8 – South Asia","Zone 9 – East & Southeast Asia","Zone 10 – Australia & Pacific"], cargo:["Lufthansa Cargo Standard","td.Flash","td.Fresh","td.Pharma"] }, founded:1953, fleet:340, destinations:220 },
+  { country:"United Arab Emirates", flag:"🇦🇪", region:"Middle East", airline:"Emirates", iata:"EK", icao:"UAE", type:"international", hubs:["DXB"], zones:{ domestic:["No domestic routes (city-state)"], international:["Zone 1 – GCC & Gulf States","Zone 2 – Middle East & Levant","Zone 3 – Indian Subcontinent","Zone 4 – Southeast Asia","Zone 5 – East Asia & China","Zone 6 – Australia & New Zealand","Zone 7 – East Africa","Zone 8 – West & Southern Africa","Zone 9 – Europe (Western)","Zone 10 – Europe (Eastern)","Zone 11 – UK & Ireland","Zone 12 – North America (East)","Zone 13 – North America (West)","Zone 14 – South America"], cargo:["SkyCargo Standard","FreshForward","PharmaForward","SecurePlus"] }, founded:1985, fleet:260, destinations:158 },
+  { country:"Singapore", flag:"🇸🇬", region:"Asia", airline:"Singapore Airlines", iata:"SQ", icao:"SIA", type:"international", hubs:["SIN"], zones:{ domestic:["No domestic routes (city-state)"], international:["Zone 1 – ASEAN (Southeast Asia)","Zone 2 – South Asia","Zone 3 – Northeast Asia (Japan, Korea)","Zone 4 – China & Hong Kong","Zone 5 – Australia & New Zealand","Zone 6 – Middle East & Southwest Asia","Zone 7 – Europe (Western)","Zone 8 – Europe (Eastern & Scandinavia)","Zone 9 – UK & Ireland","Zone 10 – USA (West Coast)","Zone 11 – USA (East Coast)"], cargo:["SIA Cargo Standard","Priority Cargo","Perishable Care","Pharma Care"] }, founded:1972, fleet:210, destinations:130 },
+  { country:"Japan", flag:"🇯🇵", region:"Asia", airline:"Japan Airlines", iata:"JL", icao:"JAL", type:"international", hubs:["HND","NRT","ITM"], zones:{ domestic:["Zone J1 – Hokkaido","Zone J2 – Tohoku","Zone J3 – Kanto (Tokyo Metro)","Zone J4 – Chubu","Zone J5 – Kansai (Osaka/Kyoto)","Zone J6 – Kyushu","Zone J7 – Okinawa & Islands"], international:["Zone 1 – Korea & China","Zone 2 – Southeast Asia","Zone 3 – South Asia","Zone 4 – Australia & Pacific","Zone 5 – Middle East","Zone 6 – Europe","Zone 7 – North America (West)","Zone 8 – North America (East)"] }, founded:1951, fleet:260, destinations:90 },
+  { country:"Australia", flag:"🇦🇺", region:"Oceania", airline:"Qantas", iata:"QF", icao:"QFA", type:"international", hubs:["SYD","MEL","BNE","PER"], zones:{ domestic:["Zone AU1 – New South Wales","Zone AU2 – Victoria","Zone AU3 – Queensland","Zone AU4 – Western Australia","Zone AU5 – South Australia","Zone AU6 – Northern Territory","Zone AU7 – Tasmania"], international:["Zone 1 – New Zealand & Pacific","Zone 2 – Southeast Asia","Zone 3 – Japan & East Asia","Zone 4 – South Asia","Zone 5 – Middle East","Zone 6 – South Africa","Zone 7 – United Kingdom","Zone 8 – Europe"] }, founded:1920, fleet:320, destinations:85 },
+  { country:"Canada", flag:"🇨🇦", region:"North America", airline:"Air Canada", iata:"AC", icao:"ACA", type:"international", hubs:["YYZ","YVR","YUL","YYC"], zones:{ domestic:["Zone 1 – Atlantic Canada","Zone 2 – Quebec","Zone 3 – Ontario","Zone 4 – Prairies","Zone 5 – Alberta","Zone 6 – British Columbia","Zone 7 – Northern Canada"], international:["Zone A – USA","Zone B – Mexico & Caribbean","Zone C – Central & South America","Zone D – UK & Ireland","Zone E – Europe","Zone F – Africa & Middle East","Zone G – Asia Pacific"] }, founded:1937, fleet:200, destinations:220 },
+  { country:"France", flag:"🇫🇷", region:"Europe", airline:"Air France", iata:"AF", icao:"AFR", type:"international", hubs:["CDG","ORY"], zones:{ domestic:["Zone F1 – Paris Region","Zone F2 – South (NCE, MRS, TLS)","Zone F3 – West & Atlantic","Zone F4 – DOM-TOM Overseas"], international:["Zone 1 – Intra-Europe","Zone 2 – North Africa","Zone 3 – Sub-Saharan & West Africa","Zone 4 – Middle East","Zone 5 – Indian Ocean Islands","Zone 6 – North America","Zone 7 – Caribbean & South America","Zone 8 – South & Southeast Asia","Zone 9 – East Asia & Pacific"] }, founded:1933, fleet:220, destinations:180 },
+  { country:"China", flag:"🇨🇳", region:"Asia", airline:"Air China", iata:"CA", icao:"CCA", type:"international", hubs:["PEK","CTU","HGH"], zones:{ domestic:["Zone C1 – North China","Zone C2 – Northeast China","Zone C3 – East China","Zone C4 – Central China","Zone C5 – South China","Zone C6 – Southwest China","Zone C7 – Northwest China","Zone C8 – Tibet"], international:["Zone 1 – Northeast Asia","Zone 2 – Southeast Asia","Zone 3 – South Asia","Zone 4 – Central Asia","Zone 5 – Europe","Zone 6 – Middle East & Africa","Zone 7 – North America","Zone 8 – South America & Oceania"] }, founded:1988, fleet:440, destinations:200 },
+  { country:"South Korea", flag:"🇰🇷", region:"Asia", airline:"Korean Air", iata:"KE", icao:"KAL", type:"international", hubs:["ICN","GMP"], zones:{ domestic:["Zone KR1 – Seoul Metro","Zone KR2 – Busan & Southeast","Zone KR3 – Jeju Island","Zone KR4 – Central Korea","Zone KR5 – Northeast"], international:["Zone 1 – China","Zone 2 – Japan","Zone 3 – Southeast Asia","Zone 4 – South Asia","Zone 5 – Middle East","Zone 6 – Europe","Zone 7 – North America","Zone 8 – Oceania","Zone 9 – Africa"] }, founded:1969, fleet:170, destinations:130 },
+  { country:"Qatar", flag:"🇶🇦", region:"Middle East", airline:"Qatar Airways", iata:"QR", icao:"QTR", type:"international", hubs:["DOH"], zones:{ domestic:["No domestic routes (city-state)"], international:["Zone 1 – GCC & Gulf","Zone 2 – Middle East & Levant","Zone 3 – Indian Subcontinent","Zone 4 – Southeast Asia","Zone 5 – East Asia","Zone 6 – Central Asia","Zone 7 – East Africa","Zone 8 – Southern & West Africa","Zone 9 – North Africa","Zone 10 – Europe (Western)","Zone 11 – Europe (Eastern)","Zone 12 – UK & Ireland","Zone 13 – North America","Zone 14 – South America","Zone 15 – Oceania"] }, founded:1993, fleet:230, destinations:170 },
+  { country:"India", flag:"🇮🇳", region:"Asia", airline:"Air India", iata:"AI", icao:"AIC", type:"international", hubs:["DEL","BOM","MAA","CCU"], zones:{ domestic:["Zone I1 – North India","Zone I2 – West India","Zone I3 – South India","Zone I4 – East India","Zone I5 – Northeast India","Zone I6 – Island Territories"], international:["Zone 1 – SAARC","Zone 2 – Southeast Asia","Zone 3 – Gulf & Middle East","Zone 4 – East Africa","Zone 5 – Europe","Zone 6 – UK","Zone 7 – North America","Zone 8 – Australia"] }, founded:1932, fleet:130, destinations:100 },
+  { country:"Malaysia", flag:"🇲🇾", region:"Asia", airline:"Malaysia Airlines", iata:"MH", icao:"MAS", type:"international", hubs:["KUL"], zones:{ domestic:["Zone MY1 – Klang Valley","Zone MY2 – Penang & North","Zone MY3 – Johor & South","Zone MY4 – Sabah (BKI)","Zone MY5 – Sarawak (KCH)","Zone MY6 – East Coast"], international:["Zone 1 – ASEAN","Zone 2 – Greater China","Zone 3 – Japan & Korea","Zone 4 – South Asia","Zone 5 – Australia & NZ","Zone 6 – Middle East","Zone 7 – Europe & UK"] }, founded:1947, fleet:100, destinations:60 },
+  { country:"Brazil", flag:"🇧🇷", region:"South America", airline:"LATAM Brasil", iata:"LA", icao:"LAN", type:"international", hubs:["GRU","CGH","BSB"], zones:{ domestic:["Zone B1 – Southeast (São Paulo, Rio)","Zone B2 – South","Zone B3 – Northeast","Zone B4 – Central-West","Zone B5 – North & Amazon","Zone B6 – Pantanal & Interior"], international:["Zone 1 – South America","Zone 2 – Central America & Caribbean","Zone 3 – North America","Zone 4 – Europe","Zone 5 – Oceania"] }, founded:2012, fleet:310, destinations:150 },
+  { country:"Turkey", flag:"🇹🇷", region:"Europe", airline:"Turkish Airlines", iata:"TK", icao:"THY", type:"international", hubs:["IST","ESB"], zones:{ domestic:["Zone T1 – Istanbul & Thrace","Zone T2 – Aegean Coast","Zone T3 – Mediterranean","Zone T4 – Central Anatolia","Zone T5 – Black Sea Coast","Zone T6 – Eastern Anatolia","Zone T7 – Southeast"], international:["Zone 1 – Europe (Western)","Zone 2 – Europe (Eastern & Balkans)","Zone 3 – Russia & CIS","Zone 4 – Middle East & Gulf","Zone 5 – North Africa","Zone 6 – Sub-Saharan Africa","Zone 7 – South Asia","Zone 8 – Southeast & East Asia","Zone 9 – Americas"] }, founded:1933, fleet:380, destinations:330 },
+  { country:"Netherlands", flag:"🇳🇱", region:"Europe", airline:"KLM Royal Dutch Airlines", iata:"KL", icao:"KLM", type:"international", hubs:["AMS"], zones:{ domestic:["No significant domestic"], international:["Zone 1 – Europe Short Haul","Zone 2 – Africa","Zone 3 – Middle East","Zone 4 – South & Southeast Asia","Zone 5 – East Asia","Zone 6 – North America","Zone 7 – Caribbean & South America","Zone 8 – Australia & Pacific"] }, founded:1919, fleet:115, destinations:145 },
+  { country:"South Africa", flag:"🇿🇦", region:"Africa", airline:"South African Airways", iata:"SA", icao:"SAA", type:"international", hubs:["JNB","CPT"], zones:{ domestic:["Zone 1 – Gauteng","Zone 2 – Western Cape","Zone 3 – KwaZulu-Natal","Zone 4 – Eastern Cape","Zone 5 – Limpopo & Mpumalanga","Zone 6 – Free State"], regional:["Zone A – SADC Countries","Zone B – East Africa","Zone C – West Africa","Zone D – Central Africa"], international:["Zone I1 – Europe","Zone I2 – North America","Zone I3 – Asia & Australasia"] }, founded:1934, fleet:50, destinations:56 },
+  { country:"Mexico", flag:"🇲🇽", region:"North America", airline:"Aeroméxico", iata:"AM", icao:"AMX", type:"international", hubs:["MEX","GDL","MTY"], zones:{ domestic:["Zone MX1 – Mexico City Metro","Zone MX2 – Pacific Coast","Zone MX3 – Gulf Coast","Zone MX4 – Southeast","Zone MX5 – North Border","Zone MX6 – South"], international:["Zone 1 – USA (Southwest & West)","Zone 2 – USA (Midwest & East)","Zone 3 – Central America & Caribbean","Zone 4 – South America","Zone 5 – Europe","Zone 6 – Asia Pacific"] }, founded:1934, fleet:90, destinations:100 }
+];
+
+// ════════════════════════════════
+//  LIVE FLIGHT DATA (SIMULATED)
+// ════════════════════════════════
+const airports = {
+  JFK:{name:"New York",x:175,y:130}, LHR:{name:"London",x:440,y:85}, DXB:{name:"Dubai",x:585,y:160},
+  SIN:{name:"Singapore",x:710,y:230}, HND:{name:"Tokyo",x:810,y:115}, SYD:{name:"Sydney",x:800,y:370},
+  CDG:{name:"Paris",x:455,y:88}, FRA:{name:"Frankfurt",x:470,y:82}, LAX:{name:"Los Angeles",x:100,y:155},
+  DOH:{name:"Doha",x:575,y:168}, ICN:{name:"Seoul",x:790,y:108}, PEK:{name:"Beijing",x:752,y:100},
+  DEL:{name:"Delhi",x:618,y:158}, KUL:{name:"Kuala Lumpur",x:710,y:238}, GRU:{name:"São Paulo",x:220,y:370},
+  YYZ:{name:"Toronto",x:160,y:115}, MEX:{name:"Mexico City",x:140,y:210}, JNB:{name:"Johannesburg",x:520,y:340},
+  DFW:{name:"Dallas",x:145,y:165}, ORD:{name:"Chicago",x:160,y:130}
+};
+
+const flightTemplates = [
+  {flight:"EK203",airline:"Emirates",from:"DXB",to:"JFK",status:"on-time",dep:"14:20",arr:"20:15",gate:"B22",aircraft:"A380",alt:"38,000ft",progress:72},
+  {flight:"SQ321",airline:"Singapore Airlines",from:"SIN",to:"LHR",status:"boarding",dep:"23:55",arr:"06:30",gate:"F14",aircraft:"A350",alt:"0ft",progress:0},
+  {flight:"QR007",airline:"Qatar Airways",from:"DOH",to:"LAX",status:"on-time",dep:"09:40",arr:"15:55",gate:"A08",aircraft:"B777",alt:"40,000ft",progress:55},
+  {flight:"BA009",airline:"British Airways",from:"LHR",to:"JFK",status:"delayed",dep:"10:30",arr:"13:45",gate:"C12",aircraft:"B777",alt:"32,000ft",progress:38},
+  {flight:"LH401",airline:"Lufthansa",from:"FRA",to:"SIN",status:"on-time",dep:"21:10",arr:"14:55",gate:"D04",aircraft:"A340",alt:"39,000ft",progress:81},
+  {flight:"AA100",airline:"American Airlines",from:"JFK",to:"LHR",status:"on-time",dep:"22:00",arr:"10:00",gate:"T5",aircraft:"B777",alt:"37,000ft",progress:44},
+  {flight:"KE902",airline:"Korean Air",from:"ICN",to:"JFK",status:"boarding",dep:"18:35",arr:"18:50",gate:"249",aircraft:"B777",alt:"0ft",progress:0},
+  {flight:"JL006",airline:"Japan Airlines",from:"HND",to:"LHR",status:"on-time",dep:"11:20",arr:"15:50",gate:"96",aircraft:"B787",alt:"35,000ft",progress:63},
+  {flight:"QF001",airline:"Qantas",from:"SYD",to:"LHR",status:"on-time",dep:"16:00",arr:"05:00",gate:"41",aircraft:"B787",alt:"41,000ft",progress:29},
+  {flight:"TK001",airline:"Turkish Airlines",from:"FRA",to:"DOH",status:"delayed",dep:"12:15",arr:"18:30",gate:"A22",aircraft:"B777",alt:"28,000ft",progress:17},
+  {flight:"MH001",airline:"Malaysia Airlines",from:"KUL",to:"LHR",status:"on-time",dep:"22:30",arr:"05:10",gate:"C5",aircraft:"A350",alt:"39,000ft",progress:91},
+  {flight:"AF447",airline:"Air France",from:"CDG",to:"GRU",status:"on-time",dep:"14:55",arr:"23:00",gate:"2E",aircraft:"A330",alt:"36,000ft",progress:48},
+  {flight:"CA837",airline:"Air China",from:"PEK",to:"FRA",status:"on-time",dep:"01:30",arr:"06:55",gate:"T3",aircraft:"B747",alt:"37,000ft",progress:66},
+  {flight:"AI101",airline:"Air India",from:"DEL",to:"JFK",status:"landed",dep:"02:05",arr:"08:30",gate:"—",aircraft:"B777",alt:"0ft",progress:100},
+  {flight:"DL401",airline:"Delta Air Lines",from:"JFK",to:"CDG",status:"on-time",dep:"18:10",arr:"07:30",gate:"B44",aircraft:"A330",alt:"35,000ft",progress:23},
+  {flight:"KL601",airline:"KLM",from:"LAX",to:"FRA",status:"on-time",dep:"20:35",arr:"16:55",gate:"66",aircraft:"B787",alt:"38,000ft",progress:57},
+  {flight:"AC849",airline:"Air Canada",from:"YYZ",to:"LHR",status:"boarding",dep:"19:25",arr:"07:25",gate:"F72",aircraft:"B787",alt:"0ft",progress:0},
+  {flight:"LA8080",airline:"LATAM Brasil",from:"GRU",to:"JFK",status:"on-time",dep:"08:15",arr:"18:35",gate:"233",aircraft:"B767",alt:"34,000ft",progress:76},
+  {flight:"SA204",airline:"South African",from:"JNB",to:"LHR",status:"delayed",dep:"20:00",arr:"06:30",gate:"B17",aircraft:"A340",alt:"0ft",progress:5},
+  {flight:"AM490",airline:"Aeroméxico",from:"MEX",to:"CDG",status:"landed",dep:"23:30",arr:"17:45",gate:"—",aircraft:"B787",alt:"0ft",progress:100},
+  {flight:"EK500",airline:"Emirates",from:"SIN",to:"DXB",status:"on-time",dep:"07:45",arr:"10:55",gate:"D15",aircraft:"A380",alt:"36,000ft",progress:87},
+  {flight:"TK50",airline:"Turkish Airlines",from:"DOH",to:"ICN",status:"on-time",dep:"05:30",arr:"18:25",gate:"C9",aircraft:"B777",alt:"38,000ft",progress:42},
+];
+
+let activeFlightStatus = 'all';
+let flightSearch = '';
+
+// Map coords for flights
+const flightPositions = [
+  {flight:"EK203",color:"cyan"}, {flight:"SQ321",color:"cyan"}, {flight:"QR007",color:"orange"},
+  {flight:"BA009",color:"orange"}, {flight:"LH401",color:"cyan"}, {flight:"AA100",color:"cyan"},
+  {flight:"KE902",color:"cyan"}, {flight:"JL006",color:"cyan"}, {flight:"QF001",color:"green"},
+  {flight:"TK001",color:"orange"}, {flight:"MH001",color:"cyan"}, {flight:"AF447",color:"cyan"},
+  {flight:"CA837",color:"cyan"}, {flight:"DL401",color:"cyan"}, {flight:"KL601",color:"cyan"},
+  {flight:"AC849",color:"cyan"}, {flight:"LA8080",color:"cyan"}, {flight:"EK500",color:"cyan"},
+];
+
+function interpolate(from, to, t) {
+  return { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
+}
+
+function renderMap() {
+  const pathsG = document.getElementById('flightPaths');
+  const planesG = document.getElementById('planeMarkers');
+  const cityG = document.getElementById('cityDots');
+
+  // Draw city dots
+  cityG.innerHTML = Object.entries(airports).map(([code, ap]) =>
+    `<g>
+      <circle cx="${ap.x}" cy="${ap.y}" r="3" fill="var(--accent)" opacity="0.6"/>
+      <circle cx="${ap.x}" cy="${ap.y}" r="6" fill="none" stroke="var(--accent)" stroke-width="0.5" opacity="0.3"/>
+      <text x="${ap.x+5}" y="${ap.y-4}" font-family="monospace" font-size="5" fill="rgba(0,229,255,0.6)">${code}</text>
+    </g>`
+  ).join('');
+
+  // Draw flight paths & planes for active (non-landed, non-boarding) flights
+  const paths = [], planes = [];
+  flightTemplates.forEach(f => {
+    if (f.progress <= 0 || f.progress >= 100) return;
+    const fromAp = airports[f.from];
+    const toAp = airports[f.to];
+    if (!fromAp || !toAp) return;
+    const t = f.progress / 100;
+    const pos = interpolate(fromAp, toAp, t);
+    const colorClass = f.status === 'delayed' ? 'orange' : f.status === 'on-time' ? '' : 'green';
+    const strokeColor = f.status === 'delayed' ? 'var(--accent2)' : f.status === 'on-time' ? 'var(--accent)' : 'var(--accent3)';
+
+    // Curved path using quadratic bezier
+    const mx = (fromAp.x + toAp.x) / 2;
+    const my = (fromAp.y + toAp.y) / 2 - 40;
+    paths.push(`<path class="flight-path ${colorClass}" d="M${fromAp.x},${fromAp.y} Q${mx},${my} ${toAp.x},${toAp.y}" stroke="${strokeColor}"/>`);
+    planes.push(`<g class="plane-dot" transform="translate(${pos.x},${pos.y})">
+      <circle r="4" fill="${strokeColor}" opacity="0.9"/>
+      <circle r="7" fill="none" stroke="${strokeColor}" stroke-width="0.5" opacity="0.4"/>
+      <title>${f.flight}: ${f.from}→${f.to}</title>
+    </g>`);
+  });
+
+  pathsG.innerHTML = paths.join('');
+  planesG.innerHTML = planes.join('');
+}
+
+function renderFlights() {
+  const grid = document.getElementById('flightGrid');
+  let filtered = flightTemplates.filter(f => {
+    const matchStatus = activeFlightStatus === 'all' || f.status === activeFlightStatus;
+    const matchSearch = !flightSearch ||
+      f.flight.toLowerCase().includes(flightSearch) ||
+      f.airline.toLowerCase().includes(flightSearch) ||
+      f.from.toLowerCase().includes(flightSearch) ||
+      f.to.toLowerCase().includes(flightSearch);
+    return matchStatus && matchSearch;
+  });
+
+  document.getElementById('hs-live').textContent = flightTemplates.filter(f=>f.status!=='landed').length;
+  document.getElementById('map-total').textContent = flightTemplates.length;
+  document.getElementById('map-inair').textContent = flightTemplates.filter(f=>f.progress>0&&f.progress<100).length;
+  document.getElementById('map-board').textContent = flightTemplates.filter(f=>f.status==='boarding').length;
+  document.getElementById('map-del').textContent = flightTemplates.filter(f=>f.status==='delayed').length;
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div class="no-results" style="grid-column:1/-1"><div class="icon">✈️</div><h3>No flights found</h3><p>Try a different filter</p></div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map((f, i) => {
+    const fromAp = airports[f.from] || {};
+    const toAp = airports[f.to] || {};
+    return `<div class="flight-card ${f.status}" style="animation-delay:${i*0.04}s">
+      <div class="fc-top">
+        <div>
+          <div class="fc-flight-num">${f.flight}</div>
+          <div class="fc-airline">${f.airline}</div>
+        </div>
+        <div class="status-badge ${f.status}">${f.status.replace('-',' ')}</div>
+      </div>
+      <div class="fc-route">
+        <div class="fc-airport">
+          <div class="fc-iata">${f.from}</div>
+          <div class="fc-city">${fromAp.name||f.from}</div>
+        </div>
+        <div class="fc-arrow">
+          <div class="plane-icon">✈</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${f.progress}%"></div></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--muted)">${f.progress}%</div>
+        </div>
+        <div class="fc-airport">
+          <div class="fc-iata">${f.to}</div>
+          <div class="fc-city">${toAp.name||f.to}</div>
+        </div>
+      </div>
+      <div class="fc-bottom">
+        <div class="fc-detail"><label>Departure</label><value>${f.dep}</value></div>
+        <div class="fc-detail"><label>Arrival</label><value>${f.arr}</value></div>
+        <div class="fc-detail"><label>Gate</label><value>${f.gate}</value></div>
+        <div class="fc-detail"><label>Aircraft</label><value>${f.aircraft}</value></div>
+        <div class="fc-detail"><label>Altitude</label><value>${f.alt}</value></div>
+        <div class="fc-detail"><label>Progress</label><value>${f.progress}%</value></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function refreshFlights() {
+  // Slightly randomize progress for "live" feel
+  flightTemplates.forEach(f => {
+    if (f.status === 'on-time' && f.progress > 0 && f.progress < 98) {
+      f.progress = Math.min(100, f.progress + Math.floor(Math.random() * 3));
+    }
+  });
+  renderFlights();
+  renderMap();
+}
+
+// Auto-refresh every 8 seconds
+setInterval(refreshFlights, 8000);
+
+// ════════════════════════════════
+//  TICKER STRIP
+// ════════════════════════════════
+function buildTicker() {
+  const items = flightTemplates.map(f => {
+    const sc = f.status==='on-time'?'t-status-on':f.status==='delayed'?'t-status-del':'t-status-board';
+    return `<div class="ticker-item">
+      <span class="t-flight">${f.flight}</span>
+      <span>${f.from}→${f.to}</span>
+      <span class="${sc}">${f.status.toUpperCase()}</span>
+      <span style="color:var(--border2)">|</span>
+    </div>`;
+  });
+  // Double for seamless loop
+  const all = [...items, ...items].join('');
+  document.getElementById('tickerInner').innerHTML = all;
+}
+
+// ════════════════════════════════
+//  AIRLINE ZONES RENDER
+// ════════════════════════════════
+let activeZoneType = 'all', zoneSearch = '', regionFilter = '';
+
+function renderZones() {
+  const grid = document.getElementById('zonesGrid');
+  let filtered = airlinesData.filter(a => {
+    const matchType = activeZoneType==='all' || a.type===activeZoneType ||
+      (activeZoneType==='domestic'&&a.zones.domestic) ||
+      (activeZoneType==='regional'&&a.zones.regional) ||
+      (activeZoneType==='cargo'&&a.zones.cargo);
+    const matchSearch = !zoneSearch ||
+      a.country.toLowerCase().includes(zoneSearch) ||
+      a.airline.toLowerCase().includes(zoneSearch) ||
+      a.iata.toLowerCase().includes(zoneSearch);
+    const matchRegion = !regionFilter || a.region===regionFilter;
+    return matchType && matchSearch && matchRegion;
+  });
+
+  document.getElementById('results-count').textContent = filtered.length;
+
+  if (!filtered.length) {
+    grid.innerHTML='<div class="no-results"><div class="icon">🌐</div><h3>No airlines found</h3><p>Adjust your search or filters</p></div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(a => {
+    const allZones = [...(a.zones.domestic||[]),...(a.zones.international||[]),...(a.zones.regional||[]),...(a.zones.cargo||[])];
+    const preview = allZones.slice(0,4);
+    return `<div class="zone-card" onclick="openModal('${a.iata}')">
+      <div class="card-header">
+        <div class="country-flag">${a.flag}</div>
+        <div class="zone-badge ${a.type}">${a.type}</div>
+      </div>
+      <div class="country-name">${a.country}</div>
+      <div class="airline-name">${a.airline} · ${a.iata} / ${a.icao}</div>
+      <div class="zone-info">
+        <div class="info-item"><label>Founded</label><value>${a.founded}</value></div>
+        <div class="info-item"><label>Fleet</label><value>${a.fleet} aircraft</value></div>
+        <div class="info-item"><label>Destinations</label><value>${a.destinations}+</value></div>
+        <div class="info-item"><label>Region</label><value>${a.region}</value></div>
+      </div>
+      <div class="zones-list">
+        ${preview.map(z=>`<span class="zone-tag">${z.split('–')[0].trim()}</span>`).join('')}
+        ${allZones.length>4?`<span class="zone-tag">+${allZones.length-4} more</span>`:''}
+      </div>
+      <div class="card-footer">
+        <div class="iata-code">${a.iata}</div>
+        <button class="view-btn">View All Zones →</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openModal(iata) {
+  const a = airlinesData.find(x=>x.iata===iata);
+  if(!a) return;
+  document.getElementById('modal-flag').textContent = a.flag;
+  document.getElementById('modal-title').textContent = a.airline;
+  document.getElementById('modal-airline').textContent = `${a.country} · ${a.iata} / ${a.icao} · Founded ${a.founded}`;
+
+  const renderSec = (title, zones) => {
+    if(!zones||!zones.length) return '';
+    return `<div class="zone-section">
+      <h3><span class="pulse-dot"></span>${title}</h3>
+      <table class="zone-table"><thead><tr><th>#</th><th>Zone Coverage</th></tr></thead>
+      <tbody>${zones.map((z,i)=>`<tr><td style="color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:0.7rem;">${String(i+1).padStart(2,'0')}</td><td>${z}</td></tr>`).join('')}</tbody></table>
+    </div>`;
+  };
+
+  document.getElementById('modal-body').innerHTML =
+    renderSec('Domestic Zones', a.zones.domestic) +
+    renderSec('International Zones', a.zones.international) +
+    renderSec('Regional Zones', a.zones.regional) +
+    renderSec('Cargo Zones', a.zones.cargo) +
+    `<div class="zone-section"><h3><span class="pulse-dot"></span>Hub Airports</h3>
+    <div class="zones-list" style="margin-top:0.5rem">${a.hubs.map(h=>`<span class="zone-tag" style="font-size:0.82rem;padding:0.3rem 0.7rem;">${h}</span>`).join('')}</div></div>`;
+
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+document.getElementById('modalOverlay').addEventListener('click', e => { if(e.target===document.getElementById('modalOverlay')) closeModal(); });
+
+// Zone filter chips
+document.querySelectorAll('[data-type]').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('[data-type]').forEach(x=>x.classList.remove('active'));
+  c.classList.add('active');
+  activeZoneType = c.dataset.type;
+  renderZones();
+}));
+
+// Flight status chips
+document.querySelectorAll('[data-fstatus]').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('[data-fstatus]').forEach(x=>x.classList.remove('active'));
+  c.classList.add('active');
+  activeFlightStatus = c.dataset.fstatus;
+  renderFlights();
+}));
+
+document.getElementById('searchInput').addEventListener('input', e => { zoneSearch = e.target.value.toLowerCase(); renderZones(); });
+document.getElementById('regionFilter').addEventListener('change', e => { regionFilter = e.target.value; renderZones(); });
+document.getElementById('flightSearch').addEventListener('input', e => { flightSearch = e.target.value.toLowerCase(); renderFlights(); });
+
+// Nav smooth scroll
+document.querySelectorAll('.nav-link').forEach(l => {
+  l.addEventListener('click', () => {
+    document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));
+    l.classList.add('active');
+  });
+});
+
+// INIT
+buildTicker();
+renderMap();
+renderFlights();
+renderZones();
+</script>
+</body>
+</html>
